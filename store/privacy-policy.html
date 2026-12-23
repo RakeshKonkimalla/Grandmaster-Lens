@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grandmaster Lens — Privacy Policy</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #222; }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.1rem; margin-top: 1.5rem; }
+    .updated { color: #666; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>Grandmaster Lens — Privacy Policy</h1>
+  <p class="updated">Last updated: September 5, 2026</p>
+
+  <p>Grandmaster Lens ("the Extension") is a browser extension that helps Chess.com players see engine-suggested moves during games.</p>
+
+  <h2>Data we collect</h2>
+  <p><strong>We do not collect, transmit, or sell any personal data.</strong> The Extension operates entirely on your device.</p>
+
+  <h2>Data stored locally</h2>
+  <p>The Extension uses Chrome's <code>storage.local</code> API to save your preferences on your computer only:</p>
+  <ul>
+    <li>Enabled / disabled state</li>
+    <li>Engine strength level</li>
+    <li>Play approach (Best Line, Aggressive, etc.)</li>
+    <li>Green arrow visibility toggle</li>
+    <li>Badge position on the chess board</li>
+  </ul>
+  <p>This data never leaves your browser.</p>
+
+  <h2>Chess.com access</h2>
+  <p>The Extension reads the chess board from the chess.com webpage DOM (piece positions on the board) solely to build a chess position (FEN) for local analysis. It does not read passwords, messages, account details, or any page outside the board elements.</p>
+
+  <h2>Network activity</h2>
+  <p>The Extension does <strong>not</strong> connect to external servers. Stockfish runs locally via WebAssembly in an offscreen document. No chess positions or personal information are sent over the internet.</p>
+
+  <h2>Third parties</h2>
+  <p>We do not use analytics, advertising, or third-party SDKs.</p>
+
+  <h2>Children</h2>
+  <p>The Extension is not directed at children under 13 and does not knowingly collect data from anyone.</p>
+
+  <h2>Changes</h2>
+  <p>We may update this policy. The "Last updated" date will reflect any changes.</p>
+
+  <h2>Contact</h2>
+  <p>For privacy questions, contact the developer via the Chrome Web Store listing support link.</p>
+</body>
+</html>

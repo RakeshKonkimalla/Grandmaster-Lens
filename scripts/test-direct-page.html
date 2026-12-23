@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Direct Stockfish Test</title>
+  </head>
+  <body>
+    <script>
+      window.runDirectTest = function (jsUrl, wasmUrl) {
+        return new Promise((resolve) => {
+          const result = { lines: [] };
+          const script = document.createElement("script");
+          script.src = jsUrl;
+
+          script.onload = () => {
+            try {
+              const factory = script._exports;
+              if (typeof factory !== "function") {
+                result.error = "factory missing";
+                resolve(result);
+                return;
+              }
+
+              const init = factory({
+                locateFile: (f) => (f.includes(".wasm") ? wasmUrl : jsUrl),
+                listener: (line) => {
+                  result.lines.push(String(line).trim());
+                  if (String(line).startsWith("bestmove")) {
+                    result.ok = true;
+                    result.bestmove = String(line).trim();
+                    resolve(result);
+                  }
+                },
+              });
+
+              Promise.resolve(init)
+                .then((engine) => {
+                  engine.processCommand("uci");
+                  engine.processCommand("isready");
+                  setTimeout(() => engine.processCommand("position startpos"), 500);
+                  setTimeout(() => engine.processCommand("go depth 8"), 1000);
+                  setTimeout(() => {
+                    if (!result.ok) {
+                      result.error = "timeout: " + result.lines.slice(-4).join(" | ");
+                      resolve(result);
+                    }
+                  }, 35000);
+                })
+                .catch((err) => {
+                  result.error = err.message;
+                  resolve(result);
+                });
+            } catch (err) {
+              result.error = err.message;
+              resolve(result);
+            }
+          };
+
+          script.onerror = () => {
+            result.error = "script load failed";
+            resolve(result);
+          };
+          document.head.appendChild(script);
+        });
+      };
+    </script>
+  </body>
+</html>

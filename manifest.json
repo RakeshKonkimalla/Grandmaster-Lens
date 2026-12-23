@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Grandmaster Lens — Chess.com Coach",
+  "version": "2.0.0",
+  "description": "Reads the Chess.com board, runs local Stockfish, and shows the best move with multiple play styles — aggressive, solid, or alternative openings.",
+  "permissions": ["storage", "offscreen"],
+  "host_permissions": ["*://*.chess.com/*"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; worker-src 'self';"
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Grandmaster Lens",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.chess.com/*"],
+      "js": [
+        "src/strength.js",
+        "src/approach.js",
+        "src/fen-builder.js",
+        "src/overlay.js",
+        "src/engine.js",
+        "src/content.js"
+      ],
+      "css": ["src/overlay.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "lib/stockfish-18-lite-single.js",
+        "lib/stockfish-18-lite-single.wasm",
+        "offscreen/offscreen.html",
+        "offscreen/offscreen.js"
+      ],
+      "matches": ["*://*.chess.com/*"]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

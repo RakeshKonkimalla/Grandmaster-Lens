@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Worker Test</title>
+  </head>
+  <body>
+    <script>
+      window.runWorkerTest = async function (jsUrl, wasmUrl) {
+        const result = { workerDefined: typeof Worker !== "undefined" };
+        if (!result.workerDefined) {
+          result.error = "Worker is not defined";
+          return result;
+        }
+
+        return new Promise((resolve) => {
+          try {
+            const worker = new Worker(jsUrl);
+            const lines = [];
+            const timer = setTimeout(() => {
+              result.error = "timeout: " + lines.slice(-5).join(" | ");
+              resolve(result);
+            }, 35000);
+
+            worker.onmessage = (e) => {
+              const line = String(e.data);
+              lines.push(line);
+              if (line.startsWith("bestmove")) {
+                clearTimeout(timer);
+                result.ok = true;
+                result.bestmove = line;
+                resolve(result);
+              }
+            };
+
+            worker.onerror = (e) => {
+              clearTimeout(timer);
+              result.error = e.message || "worker onerror";
+              resolve(result);
+            };
+
+            worker.postMessage("uci");
+            setTimeout(() => worker.postMessage("isready"), 400);
+            setTimeout(() => worker.postMessage("position startpos"), 900);
+            setTimeout(() => worker.postMessage("go depth 8"), 1400);
+          } catch (err) {
+            result.error = err.message;
+            resolve(result);
+          }
+        });
+      };
+    </script>
+  </body>
+</html>

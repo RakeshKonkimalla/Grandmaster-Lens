@@ -1,0 +1,28 @@
+{
+  "name": "chess-best-move-extension",
+  "version": "1.0.0",
+  "description": "Chess.com board DOM → FEN → Stockfish best move browser extension",
+  "main": "index.js",
+  "directories": {
+    "lib": "lib"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "validate": "node scripts/validate.js",
+    "icons": "node scripts/generate-icons.js",
+    "test": "node scripts/validate.js && node scripts/test-worker.js",
+    "test:worker": "node scripts/test-worker.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "chess.js": "^1.4.0",
+    "stockfish": "^18.0.8"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^25.10.0",
+    "sharp": "^0.35.4"
+  }
+}

@@ -1,0 +1,64 @@
+#cbm-overlay-root .cbm-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px 6px 8px;
+  border-radius: 8px;
+  font:
+    600 12px/1.2 system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    sans-serif;
+  color: #fff;
+  background: rgba(20, 20, 30, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  max-width: calc(100% - 16px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: auto;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  z-index: 10000;
+}
+
+#cbm-overlay-root .cbm-badge.cbm-dragging {
+  cursor: grabbing;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  border-color: rgba(0, 230, 118, 0.35);
+}
+
+#cbm-overlay-root .cbm-badge-grip {
+  flex: 0 0 auto;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: -2px;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+#cbm-overlay-root .cbm-badge-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#cbm-overlay-root .cbm-badge[data-kind="ok"] {
+  border-color: rgba(0, 230, 118, 0.45);
+}
+
+#cbm-overlay-root .cbm-badge[data-kind="warn"] {
+  border-color: rgba(255, 193, 7, 0.45);
+}
+
+#cbm-overlay-root .cbm-badge[data-kind="error"] {
+  border-color: rgba(255, 82, 82, 0.45);
+}
+
+#cbm-overlay-root .cbm-badge[data-kind="info"] {
+  border-color: rgba(129, 199, 132, 0.35);
+}

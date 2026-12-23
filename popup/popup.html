@@ -1,0 +1,113 @@
+<!doctype html>
+
+<html lang="en">
+
+  <head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Grandmaster Lens</title>
+
+    <link rel="stylesheet" href="popup.css" />
+
+  </head>
+
+  <body>
+
+    <main>
+
+      <h1>Grandmaster Lens</h1>
+
+      <p class="subtitle">Stockfish-powered coach for Chess.com — see the best move through a grandmaster's eyes.</p>
+
+
+
+      <label class="row toggle-row">
+
+        <span>Enabled</span>
+
+        <input id="enabled" type="checkbox" checked />
+
+      </label>
+
+
+
+      <label class="row toggle-row">
+
+        <span>Show green arrow</span>
+
+        <input id="showArrow" type="checkbox" checked />
+
+      </label>
+
+
+
+      <label class="row">
+
+        <span>Play approach</span>
+
+        <select id="approach">
+
+          <option value="best">Best Line</option>
+
+          <option value="aggressive">Aggressive</option>
+
+          <option value="solid">Solid</option>
+
+          <option value="alternative">Alt Opening</option>
+
+          <option value="creative">Creative</option>
+
+        </select>
+
+      </label>
+
+
+
+      <p id="approach-hint" class="hint approach-hint"></p>
+
+
+
+      <label class="row">
+
+        <span>Engine strength</span>
+
+        <select id="strength">
+
+          <option value="low">Low</option>
+
+          <option value="median">Median</option>
+
+          <option value="high">High</option>
+
+          <option value="veryHigh">Very High</option>
+
+        </select>
+
+      </label>
+
+
+
+      <p id="strength-hint" class="hint strength-hint"></p>
+
+
+
+      <p class="hint">
+
+        Shows suggestions only on <strong>your</strong> turn. Use <strong>Alt Opening</strong> or <strong>Creative</strong> for different lines as White. Drag the badge on the board to reposition it.
+
+      </p>
+
+    </main>
+
+    <script src="../src/strength.js"></script>
+
+    <script src="../src/approach.js"></script>
+
+    <script src="popup.js"></script>
+
+  </body>
+
+</html>
